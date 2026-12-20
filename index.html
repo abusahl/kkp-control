@@ -26,6 +26,14 @@
   html, body { margin: 0; background: #eef3f3; }
   #splash { position: fixed; inset: 0; z-index: 100; background: #0f2a37; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-family: "IBM Plex Sans", system-ui, sans-serif; transition: opacity .35s ease; }
   #splash.selesai { opacity: 0; pointer-events: none; }
+  /* Cegah halaman melebar melebihi layar: grid tanpa kolom eksplisit memakai track "auto" yang ikut melebar mengikuti teks nowrap/truncate. */
+  #root, #konten { min-width: 0; max-width: 100%; }
+  #konten .grid > * { min-width: 0; }
+  @media (max-width: 767px) {
+    #konten .grid:not([class*=" grid-cols-"]) { grid-template-columns: minmax(0, 1fr); }
+    #konten [role="group"] { max-width: 100%; }
+    #konten [role="group"] > button { flex: 1 1 auto; min-width: 0; padding-left: .5rem; padding-right: .5rem; }
+  }
   #splash b { font-size: 20px; font-weight: 600; letter-spacing: .01em; }
 </style>
 </head>
