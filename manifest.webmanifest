@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "KKP Control",
+  "short_name": "KKP",
+  "description": "Kendali pemakaian Kartu Kredit Pemerintah: limit virtual, struk, dan rekonsiliasi e-Statement.",
+  "lang": "id",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0f2a37",
+  "theme_color": "#0f2a37",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ajukan Pre-Request", "short_name": "Pre-Request", "description": "Buat Pre-Request baru", "url": "./?aksi=request&source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Transaksi", "short_name": "Transaksi", "description": "Lihat daftar transaksi", "url": "./?view=transaksi&source=shortcut", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}
