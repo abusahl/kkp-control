@@ -4,5 +4,5 @@
              tetapi makin banyak memakai kuota runtime Apps Script. Disarankan 30000-60000. */
 window.KKP_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbx1jgY3EVZkKfXdqIbfXR1EwKJRbgjjd03Di4S_z6peiWfq5Y64VAPwxs55nupdkkep/exec',
-  POLL_MS: 45000
+  POLL_MS: 20000
 };
