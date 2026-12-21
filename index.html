@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0f2a37">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; frame-src blob:; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,19 +21,11 @@
 <link rel="preload" href="fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4c76ad72">
+<link rel="stylesheet" href="styles.css?v=dd915180">
 <style>
   html, body { margin: 0; background: #eef3f3; }
   #splash { position: fixed; inset: 0; z-index: 100; background: #0f2a37; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-family: "IBM Plex Sans", system-ui, sans-serif; transition: opacity .35s ease; }
   #splash.selesai { opacity: 0; pointer-events: none; }
-  /* Cegah halaman melebar melebihi layar: grid tanpa kolom eksplisit memakai track "auto" yang ikut melebar mengikuti teks nowrap/truncate. */
-  #root, #konten { min-width: 0; max-width: 100%; }
-  #konten .grid > * { min-width: 0; }
-  @media (max-width: 767px) {
-    #konten .grid:not([class*=" grid-cols-"]) { grid-template-columns: minmax(0, 1fr); }
-    #konten [role="group"] { max-width: 100%; }
-    #konten [role="group"] > button { flex: 1 1 auto; min-width: 0; padding-left: .5rem; padding-right: .5rem; }
-  }
   #splash b { font-size: 20px; font-weight: 600; letter-spacing: .01em; }
 </style>
 </head>
@@ -50,6 +42,6 @@
 <div id="modal2"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">KKP Control memerlukan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
 <script src="config.js"></script>
-<script src="app.js?v=4c76ad72" defer></script>
+<script src="app.js?v=dd915180" defer></script>
 </body>
 </html>

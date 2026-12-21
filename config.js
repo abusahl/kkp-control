@@ -4,5 +4,11 @@
              tetapi makin banyak memakai kuota runtime Apps Script. Disarankan 30000-60000. */
 window.KKP_CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbx1jgY3EVZkKfXdqIbfXR1EwKJRbgjjd03Di4S_z6peiWfq5Y64VAPwxs55nupdkkep/exec',
-  POLL_MS: 20000
+  POLL_MS: 15000,
+  // Identitas pada laporan PDF. Kosongkan 'kop' bila tidak ingin memakai kop surat; laporan lalu
+  // memakai judul KKP Control. Setiap elemen = satu baris kop (otomatis huruf kapital).
+  LAPORAN: {
+    kop: [],        // contoh: ['KEMENTERIAN ...', 'DIREKTORAT JENDERAL ...', 'DIREKTORAT ...']
+    kota: ''        // contoh: 'Jakarta' (dicetak di atas tanggal pada kolom tanda tangan)
+  }
 };
