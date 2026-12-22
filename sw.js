@@ -2,13 +2,13 @@
    Permintaan ke Google Apps Script TIDAK pernah disentuh atau disimpan di sini;
    data tersimpan hanya di IndexedDB aplikasi dan dihapus saat keluar. */
 'use strict';
-const V = 'e792d446';
+const V = '9c389408';
 const CACHE = 'kkp-shell-' + V;
 const ASET = [
   "./",
   "index.html",
-  "styles.css?v=e792d446",
-  "app.js?v=e792d446",
+  "styles.css?v=9c389408",
+  "app.js?v=9c389408",
   "config.js",
   "manifest.webmanifest",
   "icons/icon-192.png",

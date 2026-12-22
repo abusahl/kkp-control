@@ -1,5 +1,5 @@
 'use strict';
-const VERSI_APP = '3.0.0+e792d446';
+const VERSI_APP = '3.0.0+9c389408';
 
 ;
 /* ============================================================================
@@ -439,7 +439,7 @@ const ik = function (n, c) { return '<svg class="' + (c || 'w-5 h-5') + '" viewB
 // ---------- State ----------
 const S = {
   token: null, user: null, view: 'beranda', dash: null, kategori: [],
-  trxMap: {}, filter: { q: '', status: '', periode: '', id_kartu: '', lingkup: '' }, periodeList: [],
+  trxMap: {}, trxHal: 1, filter: { q: '', status: '', periode: '', id_kartu: '', lingkup: '' }, periodeList: [],
   rekap: { periode: '', id_kartu: '', lingkup: '' }, rekonKartu: '',
   userMap: {}, kartuAdmin: {}, mut: null, sibuk: 0, blok: 0,
   // PWA
@@ -644,7 +644,7 @@ async function aksiLogin(ev) {
   try {
     const r = await kirim('login', { identitas: nilai('lgId'), pin: document.getElementById('lgPin').value }, { maks: 2, timeout: 40000, blok: true });
     if (!r || !r.ok) throw new Error((r && r.error) || 'Gagal masuk.');
-    S.token = r.data.token; S.user = r.data.user; S.view = 'beranda';
+    S.token = r.data.token; S.user = r.data.user; S.view = 'beranda'; S.trxHal = 1;
     S.filter = { q: '', status: '', periode: '', id_kartu: '', lingkup: '' };
     S.rekap = { periode: '', id_kartu: '', lingkup: '' }; S.rekonKartu = '';
     S.epochUsang = Date.now(); S.versi = null;
@@ -944,15 +944,29 @@ function itemPersetujuan(t) {
     '<div class="flex gap-2 mt-3">' + btn('Tolak', "putusan('" + esc(t.id_trx) + "','TOLAK')", 's', 'flex-1') + btn('Setujui', "putusan('" + esc(t.id_trx) + "','SETUJU')", 'k', 'flex-1') + '</div></div>';
 }
 
+const TRX_PER_HAL = 20;
 async function vTransaksi() {
   const f = S.filter, role = S.user.role;
   const lingkup = f.lingkup || lingkupAwal();
   const data = await panggil('daftarTransaksi', pTransaksi());
   S.periodeList = data.periodeList;
   daftarkan(data.daftar);
+  const total = data.daftar.length;
+  const totHal = Math.max(1, Math.ceil(total / TRX_PER_HAL));
+  if (S.trxHal > totHal) S.trxHal = totHal;
+  if (S.trxHal < 1) S.trxHal = 1;
+  const awal = (S.trxHal - 1) * TRX_PER_HAL;
+  const potong = data.daftar.slice(awal, awal + TRX_PER_HAL);
   const opsiStatus = '<option value="">Semua status</option>' + STATUS_URUT.map(function (s) { return '<option ' + (f.status === s ? 'selected' : '') + '>' + s + '</option>'; }).join('');
   const opsiPeriode = '<option value="">Semua periode</option>' + data.periodeList.map(function (p) { return '<option ' + (f.periode === p ? 'selected' : '') + '>' + p + '</option>'; }).join('');
   const opsiKartu = '<option value="">Semua kartu</option>' + kartuList().map(function (k) { return '<option value="' + esc(k.id_kartu) + '" ' + (f.id_kartu === k.id_kartu ? 'selected' : '') + '>' + esc(k.label) + '</option>'; }).join('');
+  const paginasi = totHal > 1
+    ? '<div class="flex flex-wrap items-center justify-between gap-2 mt-4">' +
+      '<button type="button" onclick="halTrx(' + (S.trxHal - 1) + ')" class="btn btn-s"' + (S.trxHal <= 1 ? ' disabled' : '') + '>‹ Sebelumnya</button>' +
+      '<span class="text-sm text-slate-500">Halaman ' + S.trxHal + ' dari ' + totHal + '</span>' +
+      '<button type="button" onclick="halTrx(' + (S.trxHal + 1) + ')" class="btn btn-s"' + (S.trxHal >= totHal ? ' disabled' : '') + '>Berikutnya ›</button>' +
+      '</div>'
+    : '';
   $('#konten').innerHTML =
     '<div class="flex flex-wrap items-center justify-between gap-3 mb-3"><h2 class="text-lg font-semibold">Transaksi</h2><div class="flex gap-2">' +
     (role === 'REGISTRAR' && kelolaAda() ? btn('Aksi massal', 'formMassal()', 's') : '') +
@@ -963,13 +977,18 @@ async function vTransaksi() {
     '<select id="fSt" class="fld" onchange="terapkanFilter()" aria-label="Filter status">' + opsiStatus + '</select>' +
     '<select id="fPr" class="fld" onchange="terapkanFilter()" aria-label="Filter periode">' + opsiPeriode + '</select>' +
     (kartuList().length > 1 ? '<select id="fKt" class="fld" onchange="terapkanFilter()" aria-label="Filter kartu">' + opsiKartu + '</select>' : '') + '</div>' +
-    '<div class="text-sm text-slate-500 mb-2">' + data.daftar.length + ' transaksi</div>' +
-    (data.daftar.length ? '<div class="grid md:grid-cols-2 gap-2">' + data.daftar.map(itemTrx).join('') + '</div>' : kosong('Tidak ada transaksi yang cocok dengan filter.'));
+    '<div class="text-sm text-slate-500 mb-2">' + total + ' transaksi' + (totHal > 1 ? ' (menampilkan ' + (awal + 1) + '–' + (awal + potong.length) + ')' : '') + '</div>' +
+    (total ? '<div class="grid md:grid-cols-2 gap-2">' + potong.map(itemTrx).join('') + '</div>' + paginasi : kosong('Tidak ada transaksi yang cocok dengan filter.'));
 }
-function setLingkupTrx(v) { S.filter.lingkup = v; S.filter.id_kartu = ''; vTransaksi().catch(function (e) { toast(e.message, 'err'); }); }
+function halTrx(h) {
+  S.trxHal = Math.max(1, h);
+  vTransaksi().then(function () { window.scrollTo(0, 0); }).catch(function (e) { toast(e.message, 'err'); });
+}
+function setLingkupTrx(v) { S.filter.lingkup = v; S.filter.id_kartu = ''; S.trxHal = 1; vTransaksi().catch(function (e) { toast(e.message, 'err'); }); }
 let _tunda = null;
 function tundaCari() { clearTimeout(_tunda); _tunda = setTimeout(terapkanFilter, 450); }
 function terapkanFilter() {
+  S.trxHal = 1;
   S.filter = { q: nilai('fQ'), status: nilai('fSt'), periode: nilai('fPr'), id_kartu: nilai('fKt'), lingkup: S.filter.lingkup };
   const fokus = document.activeElement && document.activeElement.id === 'fQ';
   vTransaksi().then(function () { if (fokus) { const e = $('#fQ'); if (e) { e.focus(); e.setSelectionRange(e.value.length, e.value.length); } } }).catch(function (e) { toast(e.message, 'err'); });
