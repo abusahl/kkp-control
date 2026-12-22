@@ -1,5 +1,5 @@
 'use strict';
-const VERSI_APP = '3.0.0+9c389408';
+const VERSI_APP = '3.0.0+2adcd85b';
 
 ;
 /* ============================================================================
@@ -921,7 +921,7 @@ function itemTrx(t) {
   let flag = '';
   if (t.selisih) flag += '<span class="text-xs text-amber-800 bg-amber-50 rounded px-1.5 py-0.5">Selisih ' + rp(t.selisih) + '</span> ';
   if (t.status === 'Pending Struk') flag += '<span class="text-xs text-orange-800 bg-orange-50 rounded px-1.5 py-0.5">Struk belum ada</span>';
-  return '<button onclick="detailTrx(\'' + esc(t.id_trx) + '\')" class="w-full text-left bg-white rounded-xl border border-tide-100 p-3.5 hover:border-tide-300">' +
+  return '<button onclick="detailTrx(\'' + esc(t.id_trx) + '\')" class="w-full min-w-0 text-left bg-white rounded-xl border border-tide-100 p-3.5 hover:border-tide-300">' +
     '<div class="flex justify-between gap-3"><div class="min-w-0"><div class="text-xs text-slate-500 truncate">' + esc(t.id_trx) + '</div>' +
     '<div class="font-medium truncate">' + esc(t.merchant) + '</div>' +
     '<div class="text-sm text-slate-600 truncate">' + pemilik + esc(t.kategori) + '</div>' +
@@ -978,7 +978,7 @@ async function vTransaksi() {
     '<select id="fPr" class="fld" onchange="terapkanFilter()" aria-label="Filter periode">' + opsiPeriode + '</select>' +
     (kartuList().length > 1 ? '<select id="fKt" class="fld" onchange="terapkanFilter()" aria-label="Filter kartu">' + opsiKartu + '</select>' : '') + '</div>' +
     '<div class="text-sm text-slate-500 mb-2">' + total + ' transaksi' + (totHal > 1 ? ' (menampilkan ' + (awal + 1) + '–' + (awal + potong.length) + ')' : '') + '</div>' +
-    (total ? '<div class="grid md:grid-cols-2 gap-2">' + potong.map(itemTrx).join('') + '</div>' + paginasi : kosong('Tidak ada transaksi yang cocok dengan filter.'));
+    (total ? '<div class="grid grid-cols-1 md:grid-cols-2 gap-2">' + potong.map(itemTrx).join('') + '</div>' + paginasi : kosong('Tidak ada transaksi yang cocok dengan filter.'));
 }
 function halTrx(h) {
   S.trxHal = Math.max(1, h);
@@ -1263,7 +1263,7 @@ async function vPersetujuan() {
   $('#konten').innerHTML = '<h2 class="text-lg font-semibold mb-1">Persetujuan Pre-Request</h2>' +
     '<p class="text-sm text-slate-600 mb-4">Hanya request pada kartu yang Anda pegang. Setujui sebelum pengguna bertransaksi, termasuk bila bank meminta OTP ke nomor Registrar.</p>' +
     (!kelolaAda() ? kosong('Anda belum ditetapkan sebagai Registrar untuk kartu mana pun.')
-      : (data.daftar.length ? '<div class="grid md:grid-cols-2 gap-3">' + data.daftar.map(itemPersetujuan).join('') + '</div>' : kosong('Tidak ada Pre-Request yang menunggu persetujuan.')));
+      : (data.daftar.length ? '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + data.daftar.map(itemPersetujuan).join('') + '</div>' : kosong('Tidak ada Pre-Request yang menunggu persetujuan.')));
 }
 
 // ============================================================================
@@ -1289,7 +1289,7 @@ async function vRekon() {
     '<div class="panel grid grid-cols-4 gap-2 text-center mb-4">' + stat('Cocok', rs.cocok, 'text-kelp') + stat('Selisih', rs.selisih, 'text-amber-700') + stat('Tanpa struk', rs.tanpaStruk, 'text-buoy') + stat('Diabaikan', rs.kredit, 'text-slate-500') + '</div>' +
     (r.strukMenunggu ? '<div class="rounded-lg bg-orange-50 border border-orange-200 text-orange-900 text-sm p-3 mb-4">' + r.strukMenunggu + ' transaksi berstatus Pending Struk. Pengguna perlu mengunggah struk.</div>' : '') +
     '<h3 class="font-semibold mb-2">Mutasi bank</h3>' +
-    (r.mutasi.length ? '<div class="grid md:grid-cols-2 gap-2">' + r.mutasi.map(itemMutasi).join('') + '</div>' : kosong('Belum ada mutasi. Impor e-Statement atau pasang pembaca email bank.'));
+    (r.mutasi.length ? '<div class="grid grid-cols-1 md:grid-cols-2 gap-2">' + r.mutasi.map(itemMutasi).join('') + '</div>' : kosong('Belum ada mutasi. Impor e-Statement atau pasang pembaca email bank.'));
 }
 function itemMutasi(m) {
   let aksi = '';
@@ -1376,7 +1376,7 @@ async function vRekap() {
     '<dl class="grid grid-cols-3 gap-3 mt-3 text-sm"><div><dt class="text-slate-500">Lunas</dt><dd class="angka font-medium">' + rp(t.lunas) + '</dd></div>' +
     '<div><dt class="text-slate-500">Belum lunas</dt><dd class="angka font-medium">' + rp(t.belumLunas) + '</dd></div>' +
     '<div><dt class="text-slate-500">Request aktif</dt><dd class="angka font-medium">' + rp(t.requestAktif) + '</dd></div></dl></div>' +
-    '<div class="grid md:grid-cols-2 gap-4">' +
+    '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
     (r.perKartu.length > 1 ? '<section class="panel md:col-span-2"><h3 class="font-semibold mb-3">Per kartu</h3>' + r.perKartu.map(function (x) {
       return bar(x.label, x.nilai, maksKrt, x.jumlah + ' transaksi, lunas ' + rp(x.lunas), 'bg-tide-600');
     }).join('') + '</section>' : '') +
@@ -1503,7 +1503,7 @@ async function vPengguna() {
   const warnaRole = { ADMIN: 'bg-violet-100 text-violet-900', REGISTRAR: 'bg-sky-100 text-sky-900', USER: 'bg-slate-100 text-slate-700' };
   $('#konten').innerHTML =
     '<div class="flex items-center justify-between gap-3 mb-3"><h2 class="text-lg font-semibold">Pengguna</h2>' + btn(ik('plus', 'w-4 h-4') + 'Tambah', 'formUser()', 'p') + '</div>' +
-    '<div class="grid md:grid-cols-2 gap-2">' + us.map(function (u) {
+    '<div class="grid grid-cols-1 md:grid-cols-2 gap-2">' + us.map(function (u) {
       return '<div class="bg-white rounded-xl border border-tide-100 p-3.5 ' + (u.status === 'NONAKTIF' ? 'opacity-70' : '') + '">' +
         '<div class="flex justify-between gap-3"><div class="min-w-0"><div class="font-medium truncate">' + esc(u.nama) + '</div><div class="text-xs text-slate-500 truncate">' + esc(u.id_user) + ', ' + esc(u.email) + '</div>' +
         (u.jumlahKartu ? '<div class="text-xs text-tide-700 mt-1">Memegang ' + u.jumlahKartu + ' kartu</div>' : '') + '</div>' +
